@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WBTI 世界杯观赛人格测试 - 小程序竖版</title>
+    <link rel="stylesheet" href="./miniapp.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <section class="screen active" id="startScreen">
+        <div class="hero-card">
+          <p class="label">WBTI 世界杯球格测试</p>
+          <h1 class="hero-title">
+            <span>测测你是</span>
+            <span>哪种世界杯</span>
+            <span>发疯人</span>
+          </h1>
+          <p class="subline">球一滚，人格就藏不住了。</p>
+          <div class="starter-grid" aria-hidden="true">
+            <span>假摔影帝</span>
+            <span>点球闭眼包</span>
+            <span>宵夜美食家</span>
+            <span>赌鬼</span>
+          </div>
+          <section class="cover-ranking-card" aria-label="球格人气排行">
+            <div class="cover-ranking-head">
+              <strong>人气排行</strong>
+              <span id="coverRankingTotal">参考热度</span>
+            </div>
+            <div class="cover-rank-list" id="coverTopRanks"></div>
+            <div class="cover-rare-head">稀有人格</div>
+            <div class="cover-rare-list" id="coverRareRanks"></div>
+          </section>
+          <button class="primary wide" id="startBtn" type="button">开测我的球格</button>
+        </div>
+      </section>
+
+      <section class="screen" id="profileScreen">
+        <header class="topbar">
+          <button class="ghost-icon" id="profileBackBtn" type="button" aria-label="返回">‹</button>
+          <span>赛前登记</span>
+          <span class="topbar-dot"></span>
+        </header>
+
+        <form class="form-card" id="profileForm">
+          <p class="label">STEP 01</p>
+          <h2>先交代一下你的观赛命盘</h2>
+          <p class="hint">昵称和生日会参与隐藏加分，最后再给你抽一支命定主队。</p>
+
+          <label class="field">
+            <span>昵称</span>
+            <input id="nicknameInput" type="text" maxlength="10" placeholder="比如：今晚别毒奶" required />
+          </label>
+
+          <div class="field">
+            <span>性别表达</span>
+            <select id="genderSelect" required>
+              <option value="" disabled selected>请选择</option>
+              <option value="男">男</option>
+              <option value="女">女</option>
+              <option value="不想说">不想说</option>
+              <option value="随机皮肤">随机皮肤</option>
+            </select>
+          </div>
+
+          <label class="field">
+            <span>出生年份</span>
+            <select id="birthYear" required></select>
+          </label>
+
+          <div class="date-grid">
+            <label class="field">
+              <span>出生月</span>
+              <select id="birthMonth"></select>
+            </label>
+            <label class="field">
+              <span>出生日</span>
+              <select id="birthDay"></select>
+            </label>
+          </div>
+
+          <button class="primary wide" type="submit">进入赛前通道</button>
+        </form>
+      </section>
+
+      <section class="screen" id="quizScreen">
+        <header class="topbar">
+          <button class="ghost-icon" id="quizBackBtn" type="button" aria-label="上一题">‹</button>
+          <span id="quizStepLabel">第 1 / 9 题</span>
+          <span id="quizClock">08'</span>
+        </header>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="quizProgress"></span>
+        </div>
+
+        <article class="question-card">
+          <p class="label" id="questionKicker">开赛前 30 分钟</p>
+          <h2 id="questionText">你在干嘛？</h2>
+          <div id="optionList" class="option-list"></div>
+        </article>
+      </section>
+
+      <section class="screen" id="loadingScreen">
+        <div class="loading-card">
+          <div class="spinner-ball" aria-hidden="true"></div>
+          <h2>正在生成你的看球雷达</h2>
+          <p id="loadingLine">假摔影帝正在检查你的嘴硬程度……</p>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen">
+        <header class="topbar">
+          <button class="ghost-icon" id="restartIconBtn" type="button" aria-label="重测">↺</button>
+          <span>测试结果</span>
+          <span id="resultCodeMini">WBTI</span>
+        </header>
+
+        <div class="result-scroll">
+          <canvas id="posterCanvas" width="1080" height="1600" aria-label="结果海报"></canvas>
+
+          <article class="analysis-card compact">
+            <p class="label">观赛星盘</p>
+            <canvas id="astroChart" width="640" height="420" aria-label="观赛星盘分布图"></canvas>
+            <ul id="astroList"></ul>
+          </article>
+
+          <article class="analysis-card compact">
+            <p class="label">今日宜忌</p>
+            <div class="ritual-grid">
+              <p><strong>宜</strong><span id="goodLuck"></span></p>
+              <p><strong>忌</strong><span id="badLuck"></span></p>
+            </div>
+          </article>
+
+          <article class="analysis-card compact">
+            <p class="label">球格出号统计</p>
+            <p class="stats-summary" id="statsSummary">本机还没有统计。</p>
+            <div class="stats-list" id="statsList"></div>
+          </article>
+
+          <div class="action-row">
+            <button class="primary" id="downloadBtn" type="button">下载结果海报</button>
+            <button class="secondary" id="copyBtn" type="button">复制分享文案</button>
+          </div>
+          <button class="text-link" id="restartBtn" type="button">重新测一次</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./miniapp.js"></script>
+  </body>
+</html>
